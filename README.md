@@ -64,3 +64,12 @@ Project for web design and development lab course featuring baking calculator an
 ## ЛР №12: Tailwind без CDN
 - `cdn.tailwindcss.com` (Play CDN: ≈ 124 КБ JS, блокує рендер, збільшує TBT, ставить cookie) замінено локальним `css/tailwind.css` (≈ 4 КБ: preflight + використані утиліти). Підключено після `css/style.css`.
 - Якщо в розмітку додаються нові Tailwind-класи, файл можна перезібрати справжнім CLI: `npx tailwindcss@3.4.17 -c tailwind.config.js -i src/input.css -o css/tailwind.css --minify` (потрібен Node.js).
+- Hero-картинка: `<picture><img fetchpriority="high">` замість CSS-фону (LCP). Swiper, Fancybox і Typed.js підвантажуються з CDN у `plugins.js` лише коли потрібні (менший TBT).
+
+## Самостійна робота: фінальна версія
+- **Структура (SPA з hash-маршрутизацією):** 7 сторінок в одному `index.html`: `#/` (Головна), `#/recipes` (Рецепти), `#/calculator` (Калькулятор), `#/products` (Продукти), `#/about` (Відгуки та про нас), `#/contacts` (Контакти), `#/account` (Акаунт і правова інформація). Маршрутизатор: `assets/js/router.js` (зміна `title`, `aria-current` у меню, перенос фокуса, обробка невідомих адрес). Адреси з id секцій (`#calculator`, `#hero-search`) теж відкривають потрібну сторінку.
+- **Mock-дані:** рецепти й кроки приготування лежать у `data/data.json` і завантажуються асинхронно (`fetch` + `async/await`); якщо дані не завантажились, показується повідомлення з кнопкою «Спробувати знову». Для локального перегляду потрібен сервер (Live Server): `fetch` не працює з `file://`.
+- **Dark/Light:** кнопка в шапці, вибір зберігається в `localStorage` (`bs-theme`); утиліти Tailwind `dark:` працюють через `darkMode: ['selector', '[data-theme="dark"]']` у `tailwind.config.js` (`dark:bg-black/80`, `dark:!border-red-400`, `dark:!border-green-400`).
+- **Аналітика та SEO:** Vercel Web Analytics (`/_vercel/insights/script.js`; увімкнути в Vercel: Project → Analytics → Enable), повний набір Open Graph і Twitter Card.
+- **CI/CD:** `.github/workflows/deploy.yml` додатково перевіряє наявність `router.js` і `data/data.json` та валідність JSON.
+- **Версії файлів:** у `index.html` до CSS і JS додано `?v=4`; після змін збільшуйте номер, щоб браузер не брав старий кеш.

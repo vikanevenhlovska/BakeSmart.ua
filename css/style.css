@@ -69,7 +69,7 @@ button,input,select{font:inherit;color:inherit}
 .nav a.nav__link:hover{background:rgba(74,44,32,.08)}
 .nav__right{display:flex;align-items:center;gap:10px}
 .burger{display:none;align-items:center;justify-content:center;width:48px;height:48px;border:1.5px solid var(--brown);border-radius:12px;background:transparent;color:var(--brown);cursor:pointer}
-@media (max-width:860px){
+@media (max-width:1100px){
   .header__in{min-height:68px}
   .logo img{width:52px}
   .burger{display:inline-flex}
@@ -490,3 +490,17 @@ main [id],footer [id]{scroll-margin-top:96px}
 .rev-nav .swiper-pagination-bullet::before{content:"";position:absolute;left:50%;top:50%;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:var(--ink-2);opacity:.45}
 .rev-nav .swiper-pagination-bullet-active::before{background:var(--brown);opacity:1}
 .rev-nav .swiper-button-prev:focus-visible,.rev-nav .swiper-button-next:focus-visible,.rev-nav .swiper-pagination-bullet:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+#grid:has(>.empty){display:block}
+#grid[aria-busy="true"]{min-height:320px}
+
+/* ===== Самостійна робота: SPA-маршрутизація (assets/js/router.js) ===== */
+/* Без JS показуються всі секції; з JS (клас .spa на <html>) лише секції активної сторінки */
+html.spa[data-route="home"] main>[data-view]:not([data-view="home"]),
+html.spa[data-route="recipes"] main>[data-view]:not([data-view="recipes"]),
+html.spa[data-route="calculator"] main>[data-view]:not([data-view="calculator"]),
+html.spa[data-route="products"] main>[data-view]:not([data-view="products"]),
+html.spa[data-route="about"] main>[data-view]:not([data-view="about"]),
+html.spa[data-route="contacts"] main>[data-view]:not([data-view="contacts"]),
+html.spa[data-route="account"] main>[data-view]:not([data-view="account"]){display:none}
+main [tabindex="-1"]:focus{outline:none}
+.nav a.nav__link[aria-current="page"]{font-weight:600;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}

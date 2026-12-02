@@ -104,11 +104,11 @@
     if (!el) return;
     if (msg) {
       el.setAttribute('aria-invalid', 'true');
-      el.classList.add('!border-red-500');
+      el.classList.add('!border-red-500', 'dark:!border-red-400');
       if (err) { err.textContent = msg; err.classList.remove('hidden'); }
     } else {
       el.removeAttribute('aria-invalid');
-      el.classList.remove('!border-red-500');
+      el.classList.remove('!border-red-500', 'dark:!border-red-400');
       if (err) { err.textContent = ''; err.classList.add('hidden'); }
     }
   }

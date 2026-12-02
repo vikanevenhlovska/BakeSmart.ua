@@ -19,7 +19,7 @@ jobs:
 
       - name: Перевірка наявності обов'язкових файлів
         run: |
-          for f in index.html css/style.css assets/js/widget.js assets/js/validation.js assets/js/plugins.js robots.txt sitemap.xml; do
+          for f in index.html css/style.css assets/js/widget.js assets/js/validation.js assets/js/plugins.js assets/js/router.js data/data.json robots.txt sitemap.xml; do
             test -f "$f" || { echo "Немає файлу: $f"; exit 1; }
           done
 
@@ -28,6 +28,10 @@ jobs:
           for f in assets/js/*.js; do
             node --check "$f" || exit 1
           done
+
+      - name: Перевірка data/data.json
+        run: |
+          node -e "const d=JSON.parse(require('fs').readFileSync('data/data.json','utf8'));if(!Array.isArray(d.recipes)||!d.recipes.length)throw new Error('recipes');d.recipes.forEach(r=>{if(!d.steps[r.id]||!d.steps[r.id].length)throw new Error('steps: '+r.id)});console.log('data.json OK: '+d.recipes.length+' рецептів')"
 
   deploy:
     name: Деплой на Vercel

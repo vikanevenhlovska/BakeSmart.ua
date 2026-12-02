@@ -69,19 +69,19 @@
     f.err.textContent = msg;
     f.err.classList.remove('hidden');
     f.el.setAttribute('aria-invalid', 'true');
-    f.el.classList.remove('!border-green-500', 'is-ok');
-    if (!f.box) f.el.classList.add('!border-red-500');
+    f.el.classList.remove('!border-green-500', 'dark:!border-green-400', 'is-ok');
+    if (!f.box) f.el.classList.add('!border-red-500', 'dark:!border-red-400');
   }
   function showSuccess(f) {
     clearError(f);
     f.el.setAttribute('aria-invalid', 'false');
-    if (!f.box) f.el.classList.add('!border-green-500', 'is-ok');
+    if (!f.box) f.el.classList.add('!border-green-500', 'dark:!border-green-400', 'is-ok');
   }
   function clearError(f) {
     f.err.textContent = '';
     f.err.classList.add('hidden');
     f.el.removeAttribute('aria-invalid');
-    f.el.classList.remove('!border-red-500', '!border-green-500', 'is-ok');
+    f.el.classList.remove('!border-red-500', 'dark:!border-red-400', '!border-green-500', 'dark:!border-green-400', 'is-ok');
   }
   function run(f) {                       // перевіряє поле й оновлює його стан
     var msg = f.check(f.box ? f.el.checked : f.el.value);

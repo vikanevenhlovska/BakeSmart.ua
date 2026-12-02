@@ -14,16 +14,24 @@
 <meta property="og:description" content="Українська платформа для випічки: перевірені рецепти, пошук за інгредієнтами та калькулятор пропорцій для будь-якої форми.">
 <meta property="og:url" content="https://bakesmart-seven.vercel.app/">
 <meta property="og:image" content="https://bakesmart-seven.vercel.app/assets/images/hero.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="679">
+<meta property="og:image:alt" content="Мисочка з борошном, з якого здіймається хмара борошна, поруч дерев’яні ложки та вінчик">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="BakeSmart.ua: рецепти випічки та калькулятор форм">
+<meta name="twitter:description" content="Українська платформа для випічки: перевірені рецепти, пошук за інгредієнтами та калькулятор форм і порцій.">
+<meta name="twitter:image" content="https://bakesmart-seven.vercel.app/assets/images/hero.jpg">
 <script>(function(){var t;try{t=localStorage.getItem('bs-theme')}catch(e){}if(t!=='dark'&&t!=='light')t=window.matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t)})()</script>
+<script>(function(){var M={top:'home','hero-search':'home',verify:'home',gallery:'home',recipes:'recipes',steps:'recipes',stepper:'recipes',calculator:'calculator',video:'calculator',guide:'products',reviews:'about',about:'about',location:'contacts',feedback:'contacts',account:'account',legal:'account',privacy:'account',terms:'account'},R={home:1,recipes:1,calculator:1,products:1,about:1,contacts:1,account:1},h=location.hash.slice(1),r='home';try{h=decodeURIComponent(h)}catch(e){}if(h.charAt(0)==='/'){r=h.slice(1)||'home'}else if(M[h]){r=M[h]}if(!R[r])r='home';var d=document.documentElement;d.classList.add('spa');d.setAttribute('data-route',r)})()</script>
 <link rel="icon" href="assets/images/logo-mark.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap"></noscript>
-<link rel="stylesheet" href="css/style.css?v=3">
+<link rel="stylesheet" href="css/style.css?v=4">
 <!-- ЛР №12: локальна збірка Tailwind замість Play CDN (після style.css, як і раніше) -->
-<link rel="stylesheet" href="css/tailwind.css?v=3">
+<link rel="stylesheet" href="css/tailwind.css?v=4">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -52,23 +60,25 @@
 
 <header class="header">
   <div class="wrap header__in">
-    <a class="logo" href="#top" aria-label="BakeSmart.ua, на початок сторінки"><img src="assets/images/logo-mark.svg" alt="" width="520" height="510"><span class="logo__name">BakeSmart.ua</span></a>
+    <a class="logo" href="#/" aria-label="BakeSmart.ua, на головну"><img src="assets/images/logo-mark.svg" alt="" width="520" height="510"><span class="logo__name">BakeSmart.ua</span></a>
     <nav class="nav" id="nav" aria-label="Основна навігація">
-      <a class="nav__link" href="#hero-search">Що є вдома?</a>
-      <a class="nav__link" href="#recipes">Рецепти</a>
-      <a class="nav__link" href="#calculator">Калькулятор</a>
-      <a class="nav__link" href="#guide">Продукти</a>
+      <a class="nav__link" href="#/" data-route-link="home">Головна</a>
+      <a class="nav__link" href="#/recipes" data-route-link="recipes">Рецепти</a>
+      <a class="nav__link" href="#/calculator" data-route-link="calculator">Калькулятор</a>
+      <a class="nav__link" href="#/products" data-route-link="products">Продукти</a>
+      <a class="nav__link" href="#/about" data-route-link="about">Про нас</a>
+      <a class="nav__link" href="#/contacts" data-route-link="contacts">Контакти</a>
     </nav>
     <div class="nav__right">
       <button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false" aria-label="Темна тема"><svg class="ico i-moon" aria-hidden="true"><use href="#i-moon"/></svg><svg class="ico i-sun" aria-hidden="true"><use href="#i-sun"/></svg></button>
-      <a class="btn btn--sm" id="account-link" href="#account">Увійти</a>
+      <a class="btn btn--sm" id="account-link" href="#/account" data-route-link="account">Увійти</a>
       <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="nav" aria-label="Відкрити меню"><svg class="ico" aria-hidden="true"><use href="#i-menu"/></svg></button>
     </div>
   </div>
 </header>
 
 <main id="main">
-  <section class="hero" id="top" aria-labelledby="h1">
+  <section class="hero" id="top" data-view="home" aria-labelledby="h1">
     <div class="hero__media" role="img" aria-label="Мисочка з борошном, з якого здіймається хмара борошна, поруч дерев’яні ложки та вінчик">
       <picture>
         <source media="(max-width:800px)" srcset="assets/images/hero-800.webp" type="image/webp">
@@ -104,7 +114,7 @@
     </div>
   </section>
 
-  <section class="section" id="recipes" aria-labelledby="h-recipes">
+  <section class="section" id="recipes" data-view="recipes" aria-labelledby="h-recipes">
     <div class="wrap">
       <div class="section__head">
         <h2 id="h-recipes">Популярні та перевірені рецепти</h2>
@@ -120,12 +130,12 @@
       </div>
       <div id="hint" class="hint" aria-live="polite"></div>
       <div id="found" class="found" hidden></div>
-      <div class="grid" id="grid"></div>
+      <div class="grid" id="grid" aria-live="polite" aria-busy="true"><p class="empty">Завантажуємо рецепти…</p></div>
       <div class="more"><a class="btn btn--ghost" id="all-recipes" href="#recipes" aria-controls="grid" aria-expanded="false"><span id="all-label">Усі рецепти</span> <svg class="ico" aria-hidden="true"><use href="#i-arrow-d"/></svg></a></div>
     </div>
   </section>
 
-  <section class="section section--alt" id="steps" aria-labelledby="h-steps">
+  <section class="section section--alt" id="steps" data-view="recipes" aria-labelledby="h-steps">
     <div class="wrap split">
       <div class="split__text">
         <h2 id="h-steps">Один крок.<br>Одна зрозуміла дія.</h2>
@@ -154,7 +164,7 @@
     </div>
   </section>
 
-  <section class="section" id="calculator" aria-labelledby="h-calc">
+  <section class="section" id="calculator" data-view="calculator" aria-labelledby="h-calc">
     <div class="wrap">
       <div class="section__head">
         <span class="eyebrow"><svg class="ico" aria-hidden="true"><use href="#i-calc"/></svg>Калькулятор пропорцій та форм</span>
@@ -229,7 +239,7 @@
     </div>
   </section>
 
-  <section class="section section--alt" id="guide" aria-labelledby="h-guide">
+  <section class="section section--alt" id="guide" data-view="products" aria-labelledby="h-guide">
     <div class="wrap">
       <div class="section__head">
         <h2 id="h-guide">Продукти</h2>
@@ -265,7 +275,7 @@
     </div>
   </section>
 
-  <section class="section" id="verify" aria-labelledby="h-verify">
+  <section class="section" id="verify" data-view="home" aria-labelledby="h-verify">
     <div class="wrap">
       <div class="section__head">
         <h2 id="h-verify">Що означає Human-tested</h2>
@@ -280,7 +290,7 @@
   </section>
 
   <!-- ===== ЛР №10: Fancybox v5, галерея (єдиний альбом через data-fancybox) ===== -->
-  <section class="section section--alt" id="gallery" aria-labelledby="h-gallery">
+  <section class="section section--alt" id="gallery" data-view="home" aria-labelledby="h-gallery">
     <div class="wrap">
       <div class="section__head">
         <span class="eyebrow"><svg class="ico" aria-hidden="true"><use href="#i-search"/></svg>Галерея</span>
@@ -311,7 +321,7 @@
   </section>
 
   <!-- ===== ЛР №10: Swiper.js v11, слайдер відгуків (6 слайдів) ===== -->
-  <section class="section" id="reviews" aria-labelledby="h-reviews">
+  <section class="section" id="reviews" data-view="about" aria-labelledby="h-reviews">
     <div class="wrap">
       <div class="section__head">
         <span class="eyebrow"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Відгуки</span>
@@ -379,7 +389,7 @@
   </section>
 
   <!-- ===== MEDIA EMBED 1: YouTube-відео (iframe, 16:9, lazy loading, title для доступності) ===== -->
-  <section class="section section--alt" id="video" aria-labelledby="h-video">
+  <section class="section section--alt" id="video" data-view="calculator" aria-labelledby="h-video">
     <div class="wrap split">
       <div class="split__text">
         <span class="eyebrow"><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg>Відеорецепт</span>
@@ -401,7 +411,7 @@
   </section>
 
   <!-- ===== MEDIA EMBED 2: Google Maps (iframe, lazy loading, title для доступності) ===== -->
-  <section class="section" id="location" aria-labelledby="h-location">
+  <section class="section" id="location" data-view="contacts" aria-labelledby="h-location">
     <div class="wrap split">
       <div class="split__text">
         <span class="eyebrow"><svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg>Розташування</span>
@@ -421,7 +431,7 @@
     </div>
   </section>
 
-  <section class="section section--alt" id="about" aria-labelledby="h-about">
+  <section class="section section--alt" id="about" data-view="about" aria-labelledby="h-about">
     <div class="wrap split">
       <div class="split__text"><h2 id="h-about">Про BakeSmart.ua</h2>
         <p>Ми допомагаємо пекти без «а раптом не вийде»: точні пропорції, зрозумілі кроки й рецепти, які команда справді приготувала вдома.</p>
@@ -430,7 +440,7 @@
     </div>
   </section>
 
-  <section class="section" id="account" aria-labelledby="h-account">
+  <section class="section" id="account" data-view="account" aria-labelledby="h-account">
     <div class="wrap split">
       <div class="split__text"><h2 id="h-account">Акаунт</h2>
         <p>Увійдіть, щоб зберігати улюблені рецепти та власні форми. Це демо-режим: дані зберігаються лише у вашому браузері, пароль не зберігається.</p></div>
@@ -446,7 +456,7 @@
     </div>
   </section>
 
-  <section class="section section--alt" id="legal" aria-labelledby="h-legal">
+  <section class="section section--alt" id="legal" data-view="account" aria-labelledby="h-legal">
     <div class="wrap">
       <div class="section__head"><h2 id="h-legal">Правова інформація</h2></div>
       <div class="legal__grid">
@@ -460,7 +470,7 @@
     </div>
   </section>
 
-  <section class="section" id="feedback" aria-labelledby="h-feedback">
+  <section class="section section--alt" id="feedback" data-view="contacts" aria-labelledby="h-feedback">
     <div class="wrap">
       <div class="section__head">
         <span class="eyebrow"><svg class="ico" aria-hidden="true"><use href="#i-mail"/></svg>Зворотний зв’язок</span>
@@ -511,7 +521,7 @@
       </form>
     </div>
   </section>
-  <section class="cta" aria-labelledby="h-cta">
+  <section class="cta" data-view="home" aria-labelledby="h-cta">
     <div class="wrap cta__in">
       <h2 id="h-cta">Що спечемо сьогодні?</h2>
       <p>Почніть із продуктів, які вже є на кухні, або адаптуйте знайомий рецепт під свою форму.</p>
@@ -530,11 +540,11 @@
       <div class="footer__brand"><img src="assets/images/logo-mark.svg" alt="" width="520" height="510" loading="lazy"><div><span class="logo__name">BakeSmart.ua</span><p>Українська платформа для випічки: рецепти, точні пропорції та зрозумілі кроки.</p></div></div>
       <div><h2>На платформі</h2>
         <ul>
-          <li><a href="#recipes">Рецепти</a></li>
-          <li><a href="#calculator">Калькулятор пропорцій</a></li>
-          <li><a href="#guide">Продукти</a></li>
-          <li><a href="#about">Про нас</a></li>
-          <li><a href="#account">Вхід</a></li>
+          <li><a href="#/recipes">Рецепти</a></li>
+          <li><a href="#/calculator">Калькулятор пропорцій</a></li>
+          <li><a href="#/products">Продукти</a></li>
+          <li><a href="#/about">Про нас</a></li>
+          <li><a href="#/account">Вхід</a></li>
         </ul></div>
       <div id="contacts"><h2>Контакти</h2>
         <p>Електронна пошта:<br><a href="mailto:hello@bakesmart.ua">hello@bakesmart.ua</a></p></div>
@@ -554,7 +564,7 @@
   var ico=function(n){return '<svg class="ico" aria-hidden="true"><use href="#i-'+n+'"/></svg>'};
 
   /* mobile menu */
-  var burger=$('#burger'),nav=$('#nav'),mq=window.matchMedia('(max-width:860px)');
+  var burger=$('#burger'),nav=$('#nav'),mq=window.matchMedia('(max-width:1100px)');
   function syncNav(){ if(mq.matches){nav.hidden=burger.getAttribute('aria-expanded')!=='true'} else {nav.hidden=false} }
   burger.addEventListener('click',function(){
     var open=burger.getAttribute('aria-expanded')==='true';
@@ -567,14 +577,7 @@
   (mq.addEventListener?mq.addEventListener('change',syncNav):mq.addListener(syncNav)); syncNav();
 
   /* ---------- recipes ---------- */
-  var RECIPES=[
-    {id:'sharlotka',name:'Яблучна шарлотка',desc:'Повітряний пиріг із простих інгредієнтів.',min:50,level:'Новачок',kind:'novice',img:'assets/images/sharlotka.webp',alt:'Яблучна шарлотка у формі на дерев’яному столі',ing:['яйця','цукор','борошно','яблука']},
-    {id:'brauni',name:'Шоколадне брауні',desc:'Насичений смак і волога середина.',min:45,level:'Базовий рівень',kind:'mid',img:'assets/images/brauni.webp',alt:'Шматки шоколадного брауні на керамічній тарілці',ing:['шоколад','масло','яйця','цукор','борошно']},
-    {id:'bulochky',name:'Булочки з корицею',desc:'Дріжджове тісто з ароматною начинкою.',min:150,level:'Досвідчений',kind:'pro',img:'assets/images/bulochky.webp',alt:'Булочки з корицею та глазур’ю на деці',ing:['борошно','молоко','дріжджі','цукор','масло','кориця','яйця']},
-    {id:'pechyvo',name:'Мигдалеве печиво',desc:'Ніжне печиво з мигдалевою ноткою та цукровою пудрою.',min:35,level:'Новачок',kind:'novice',img:'assets/images/pechyvo.webp',alt:'Мигдалеве печиво з пелюстками мигдалю на тарілці',ing:['борошно','масло','цукор','мигдаль','яйця']},
-    {id:'focaccia',name:'Фокача з розмарином',desc:'Повітряний хліб з хрусткою скоринкою та оливковою олією.',min:120,level:'Базовий рівень',kind:'mid',img:'assets/images/focaccia.webp',alt:'Фокача з розмарином та сіллю на деці',ing:['борошно','дріжджі','олія','розмарин','сіль']},
-    {id:'cheesecake',name:'Сирний чізкейк',desc:'Кремова текстура та пісочна основа з ягідним соусом.',min:90,level:'Досвідчений',kind:'pro',img:'assets/images/cheesecake.webp',alt:'Шматок чізкейка з ягідним соусом і м’ятою',ing:['сир','яйця','цукор','масло','борошно']}
-  ];
+  var RECIPES=[];   /* заповнюється з data/data.json (fetch) */
   var ALIAS={'мигдаль':['мигда'],'сир':['сир'],'олія':['олі'],'розмарин':['розмар'],'сіль':['сіл'],'борошно':['борош'],'яйця':['яйц','яєц','яйк'],'молоко':['молок'],'цукор':['цукор','цукр'],'масло':['масл'],'яблука':['яблу','яблук'],'шоколад':['шокол'],'дріжджі':['дріж'],'кориця':['кориц']};
   function canon(t){t=t.toLowerCase();for(var k in ALIAS){for(var i=0;i<ALIAS[k].length;i++){if(t.indexOf(ALIAS[k][i])===0)return k}}return null}
   var state={filter:'all',ing:['Борошно','Яйця','Молоко'],searched:false,showAll:false};
@@ -683,24 +686,12 @@
     state.searched=true;state.filter='all';
     $$('#filters .filter').forEach(function(x){x.setAttribute('aria-pressed',String(x.getAttribute('data-f')==='all'))});
     renderChips();renderHint();renderRecipes();
-    $('#recipes').scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+    location.hash='#recipes';
   });
   $('#cta-find').addEventListener('click',function(){setTimeout(function(){input.focus({preventScroll:true})},400)});
 
   /* ---------- step mode (per recipe) ---------- */
-  var STEPS_BY={sharlotka:[
-    {t:'Підготуйте форму й духовку',x:'Розігрійте духовку до 180 °C. Змастіть форму діаметром 24 см маслом і присипте борошном.',need:['Форма Ø 24 см','Трохи масла'],tip:'Форма іншого розміру? Перерахуйте пропорції в калькуляторі нижче.'},
-    {t:'Збийте яйця з цукром',x:'Збивайте до світлої пишної маси. Слід від вінчика має залишатися на поверхні кілька секунд.',need:['Яйця, 3 шт.','Цукор, 150 г'],tip:'Яйця кімнатної температури збиваються рівномірніше.'},
-    {t:'Додайте борошно',x:'Просійте борошно й обережно перемішайте лопаткою знизу вгору, щоб тісто не втратило повітря.',need:['Борошно, 150 г'],tip:'Не користуйтеся міксером після додавання борошна, інакше пиріг вийде щільним.'},
-    {t:'Викладіть яблука й тісто',x:'Розподіліть нарізані яблука по формі та залийте тістом. Постукайте формою об стіл, щоб вийшло повітря.',need:['Яблука, 4 шт.'],tip:'Нарізайте яблука однаковими часточками, тоді вони пропечуться рівномірно.'},
-    {t:'Випікайте',x:'Випікайте на середньому рівні близько 40 хвилин, поки верх не стане золотистим.',need:['≈ 40 хв','180 °C'],tip:'Не відчиняйте духовку перші 25 хвилин, інакше тісто може опасти.'},
-    {t:'Перевірте готовність',x:'Проколіть пиріг дерев’яною шпажкою: вона має вийти сухою. Дайте пирогу охолонути у формі 10 хвилин.',need:['Дерев’яна шпажка'],tip:'Якщо шпажка волога, випікайте ще 5 хвилин і перевірте знову.'}
-  ],
-    brauni:[{"t": "Розтопіть шоколад", "x": "Розігрійте духовку до 180 °C, застеліть форму 20×20 см пергаментом. Розтопіть шоколад із маслом на водяній бані й трохи остудіть.", "need": ["Шоколад, 150 г", "Масло, 120 г"], "tip": "Не перегрівайте шоколад, інакше він стане зернистим."}, {"t": "Збийте яйця з цукром", "x": "Збивайте 2–3 хвилини до світлої маси, поки цукор майже розчиниться.", "need": ["Яйця, 3 шт.", "Цукор, 150 г"], "tip": "Саме збиті яйця дають брауні тонку блискучу скоринку."}, {"t": "З’єднайте з борошном", "x": "Влийте шоколад, додайте борошно та щіпку солі. Перемішайте лопаткою до однорідності, не довше.", "need": ["Борошно, 80 г", "Сіль, щіпка"], "tip": "Довге перемішування зробить брауні сухим."}, {"t": "Випікайте й охолодіть", "x": "Випікайте близько 25 хвилин. Шпажка має виходити з вологими крихтами. Охолодіть у формі перед нарізанням.", "need": ["≈ 25 хв", "180 °C"], "tip": "Зачекайте повного охолодження: так шматки не розваляться."}],
-    bulochky:[{"t": "Замісіть тісто", "x": "Змішайте борошно, тепле молоко, дріжджі, цукор, яйце та м’яке масло. Місіть 8–10 хвилин до гладкого тіста.", "need": ["Борошно, 400 г", "Молоко, 250 мл", "Сухі дріжджі, 7 г", "Цукор, 50 г", "Яйце, 1 шт.", "Масло, 60 г"], "tip": "Тісто має бути м’яким і трохи липнути до рук, але не до столу."}, {"t": "Дайте тісту підійти", "x": "Накрийте тісто й залиште в теплі приблизно на годину, поки воно збільшиться вдвічі.", "need": ["≈ 60 хв"], "tip": "Тісто готове, якщо від легкого натискання ямка повільно випрямляється."}, {"t": "Розкачайте й змастіть", "x": "Розкачайте тісто в прямокутник приблизно 30×40 см. Змастіть маслом і посипте цукром з корицею.", "need": ["Масло, 60 г", "Цукор, 80 г", "Кориця, 2 ст. л."], "tip": "М’яке масло намазується легше й не рве тісто."}, {"t": "Згорніть і наріжте", "x": "Щільно згорніть рулет і наріжте на 8–10 шматків. Викладіть у форму й залиште ще на 30 хвилин.", "need": ["Форма або деко", "≈ 30 хв"], "tip": "Різати зручніше ниткою: шматки не сплющуються."}, {"t": "Випікайте", "x": "Випікайте при 180 °C 20–25 хвилин до золотистого кольору. Дайте трохи охолонути й полийте глазур’ю.", "need": ["≈ 25 хв", "180 °C"], "tip": "Глазур наносьте на теплі булочки, а не на гарячі."}],
-    pechyvo:[{"t": "Замісіть тісто", "x": "Розітріть м’яке масло з цукром, додайте жовток, борошно та мелений мигдаль. Замісіть м’яке тісто.", "need": ["Борошно, 150 г", "Масло, 100 г", "Цукор, 60 г", "Мигдаль, 80 г", "Жовток, 1 шт."], "tip": "Не місіть довго, щоб печиво лишилося розсипчастим."}, {"t": "Сформуйте печиво", "x": "Розділіть тісто на кульки по 25 г, злегка розплющіть і покладіть зверху пелюстки мигдалю.", "need": ["Пелюстки мигдалю"], "tip": "Охолодіть тісто 15 хвилин, якщо воно липне до рук."}, {"t": "Випікайте", "x": "Випікайте при 170 °C 12–15 хвилин, поки краї стануть ледь золотистими.", "need": ["≈ 15 хв", "170 °C"], "tip": "Центр залишиться світлим, і це нормально."}, {"t": "Охолодіть і присипте", "x": "Дайте печиву охолонути на деці 10 хвилин, потім присипте цукровою пудрою.", "need": ["Цукрова пудра"], "tip": "Гаряче печиво ламке, воно твердішає під час охолодження."}],
-    focaccia:[{"t": "Замісіть тісто", "x": "Змішайте борошно, воду, дріжджі, сіль і оливкову олію. Тісто має бути дуже м’яким і липким.", "need": ["Борошно, 500 г", "Вода, 400 мл", "Сухі дріжджі, 7 г", "Сіль, 10 г", "Олія, 2 ст. л."], "tip": "Липке тісто – це нормально, змочіть руки водою замість додавання борошна."}, {"t": "Дайте підійти", "x": "Накрийте тісто й залиште на 60 хвилин, поки воно збільшиться вдвічі.", "need": ["≈ 60 хв"], "tip": "Тісто має бути повітряним, з маленькими бульбашками."}, {"t": "Сформуйте", "x": "Викладіть тісто на змащене оливковою олією деко, розтягніть пальцями. Вдавіть ямки, збризніть олією, додайте розмарин і сіль.", "need": ["Олія", "Розмарин", "Крупна сіль"], "tip": "Ямки вдавлюйте до самого дна, тоді вони тримають олію."}, {"t": "Дайте відпочити", "x": "Залиште тісто на 20 хвилин, щоб воно трохи піднялося.", "need": ["≈ 20 хв"], "tip": "Не пропускайте цей крок, він робить хліб повітряним."}, {"t": "Випікайте", "x": "Випікайте при 220 °C 20–25 хвилин до золотистої скоринки.", "need": ["≈ 25 хв", "220 °C"], "tip": "Поки фокача тепла, збризніть її ще трохи олією."}],
-    cheesecake:[{"t": "Приготуйте основу", "x": "Подрібніть печиво, змішайте з розтопленим маслом і втрамбуйте у форму Ø 20 см. Приберіть у холодильник на 10 хвилин.", "need": ["Печиво, 200 г", "Масло, 80 г", "Форма Ø 20 см"], "tip": "Втрамбовуйте основу дном склянки, так вона буде щільною."}, {"t": "Приготуйте крем", "x": "Збийте на низькій швидкості сир із цукром, додайте яйця по одному та ваніль. Не збивайте на високій швидкості.", "need": ["Сир, 600 г", "Цукор, 150 г", "Яйця, 3 шт.", "Ваніль"], "tip": "Усі продукти мають бути кімнатної температури, тоді в кремі не буде грудок."}, {"t": "Випікайте", "x": "Вилийте крем на основу й випікайте при 160 °C 50–55 хвилин. Центр має ледь тремтіти.", "need": ["≈ 55 хв", "160 °C"], "tip": "Не відчиняйте духовку перші 40 хвилин."}, {"t": "Повільно остудіть", "x": "Вимкніть духовку й залиште чізкейк усередині з прочиненими дверцятами на годину.", "need": ["≈ 60 хв"], "tip": "Повільне охолодження запобігає тріщинам."}, {"t": "Охолодіть і подайте", "x": "Поставте в холодильник мінімум на 6 годин. Подавайте з ягідним соусом.", "need": ["≥ 6 год", "Ягідний соус"], "tip": "Чізкейк найкращий наступного дня."}]};
+  var STEPS_BY={};   /* кроки рецептів: також з data/data.json */
   var curId='sharlotka',cur=1;
   function renderStep(){
     var S=STEPS_BY[curId],s=S[cur-1],r=RECIPES.filter(function(x){return x.id===curId})[0],bar=$('#bar');
@@ -718,7 +709,7 @@
   $('#prev').addEventListener('click',function(){if(cur>1){cur--;renderStep()}});
   $('#next').addEventListener('click',function(){
     if(cur<STEPS_BY[curId].length){cur++;renderStep()}
-    else{cur=1;renderStep();$('#recipes').scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
+    else{cur=1;renderStep();location.hash='#recipes'}
   });
 
   function badField(id,bad){var el=$('#'+id);if(bad)el.setAttribute('aria-invalid','true');else el.removeAttribute('aria-invalid')}
@@ -730,7 +721,7 @@
     state.searched=true;state.filter='all';
     $$('#filters .filter').forEach(function(x){x.setAttribute('aria-pressed',String(x.getAttribute('data-f')==='all'))});
     renderChips();renderHint();renderRecipes();
-    $('#recipes').scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+    location.hash='#recipes';
   })});
 
   /* replacements: live filter */
@@ -758,10 +749,34 @@
   $('#logout').addEventListener('click',function(){store(null);showAcc();$('#acc-email').focus()});
   showAcc();
 
-  renderChips();renderHint();renderRecipes();renderStep();
+  /* ---------- дані: асинхронне завантаження data/data.json (fetch + async/await) ---------- */
+  async function loadData(){
+    var res=await fetch('data/data.json');
+    if(!res.ok)throw new Error('HTTP '+res.status);
+    var d=await res.json();
+    if(!d||!Array.isArray(d.recipes)||!d.recipes.length||typeof d.steps!=='object'||!d.steps)throw new Error('Невірний формат даних');
+    d.recipes.forEach(function(r){if(!Array.isArray(d.steps[r.id])||!d.steps[r.id].length)throw new Error('Немає кроків для рецепта '+r.id)});
+    RECIPES=d.recipes;STEPS_BY=d.steps;
+    if(!STEPS_BY[curId])curId=RECIPES[0].id;
+  }
+  function showDataError(){
+    var g=$('#grid');g.setAttribute('aria-busy','false');g.textContent='';
+    var p=document.createElement('p');p.className='empty';p.setAttribute('role','alert');
+    p.textContent='Не вдалося завантажити рецепти. Перевірте інтернет-з’єднання й спробуйте ще раз.';
+    var b=document.createElement('button');b.type='button';b.className='btn btn--ghost btn--sm';b.textContent='Спробувати знову';
+    b.addEventListener('click',boot);
+    g.appendChild(p);g.appendChild(b);
+  }
+  async function boot(){
+    var g=$('#grid');g.setAttribute('aria-busy','true');g.innerHTML='<p class="empty">Завантажуємо рецепти…</p>';
+    try{await loadData()}catch(err){console.warn('data.json:',err);showDataError();return}
+    g.setAttribute('aria-busy','false');
+    renderChips();renderRecipes();renderStep();
+  }
+  renderChips();renderHint();boot();
 })();
 </script>
-<div class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 p-4" id="successModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-describedby="modalText">
+<div class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 p-4 dark:bg-black/80" id="successModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-describedby="modalText">
   <div class="panel w-full max-w-md text-center">
     <h3 id="modalTitle">Дякуємо!</h3>
     <p id="modalText" class="mt-2">Ваше повідомлення успішно надіслано.</p>
@@ -769,9 +784,10 @@
     <button class="btn mt-5" type="button" id="modalClose">Закрити</button>
   </div>
 </div>
-<script src="assets/js/validation.js?v=3" defer></script>
+<script src="assets/js/router.js?v=4" defer></script>
+<script src="assets/js/validation.js?v=4" defer></script>
 <!-- ЛР №11: логіка інтерактивного віджета (калькулятор форм) -->
-<script src="assets/js/widget.js?v=3" defer></script>
+<script src="assets/js/widget.js?v=4" defer></script>
 <script>
 (function(){
   var root=document.documentElement,btn=document.getElementById('theme-toggle');
@@ -804,6 +820,9 @@
 </script>
 
 <!-- ЛР №10/12: CDN-бібліотеки (Swiper, Fancybox, Typed.js) підвантажує assets/js/plugins.js, коли вони потрібні -->
-<script src="assets/js/plugins.js?v=3" defer></script>
+<script src="assets/js/plugins.js?v=4" defer></script>
+<!-- Vercel Web Analytics: працює на Vercel після увімкнення Analytics у проєкті (Project → Analytics → Enable) -->
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
+<script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>

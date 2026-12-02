@@ -83,3 +83,8 @@ img,video{max-width:100%;height:auto}
 .md\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}
 .md\:justify-self-end{justify-self:end}
 }
+
+/* dark: варіант (Tailwind v3, darkMode: selector [data-theme="dark"]) */
+[data-theme="dark"] .dark\:bg-black\/80{background-color:rgb(0 0 0/.8)}
+[data-theme="dark"] .dark\:\!border-green-400{--tw-border-opacity:1!important;border-color:rgb(74 222 128/var(--tw-border-opacity))!important}
+[data-theme="dark"] .dark\:\!border-red-400{--tw-border-opacity:1!important;border-color:rgb(248 113 113/var(--tw-border-opacity))!important}
